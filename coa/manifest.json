@@ -1,0 +1,16 @@
+---
+layout: null
+permalink: /coa/manifest.json
+---
+[
+{%- assign extensions = '.pdf,.png,.jpg,.jpeg,.webp,.gif,.avif,.bmp,.tif,.tiff' | split: ',' -%}
+{%- assign separator = '' -%}
+{%- for file in site.static_files -%}
+  {%- assign prefix = file.path | slice: 0, 5 -%}
+  {%- assign extension = file.extname | downcase -%}
+  {%- if prefix == '/coa/' and extensions contains extension -%}
+    {{- separator -}}{{- file.path | remove_first: '/coa/' | jsonify -}}
+    {%- assign separator = ',' -%}
+  {%- endif -%}
+{%- endfor -%}
+]
