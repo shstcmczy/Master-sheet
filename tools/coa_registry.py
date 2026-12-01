@@ -69,6 +69,27 @@ def has_attachments(root, folders):
     )
 
 
+def set_coa_paths(material, supplier_id, record, members):
+    by_moq = record.get("directoryByMoq", {})
+    if not by_moq:
+        material["coaPaths"][supplier_id] = record["directories"]
+        for _, row in members:
+            row["coaId"] = supplier_id
+        return
+    alternate_directories = set(by_moq.values())
+    shared = [folder for folder in record["directories"] if folder not in alternate_directories]
+    if supplier_id not in shared or not alternate_directories.issubset(record["directories"]):
+        raise ValueError(f"Invalid MOQ-specific COA directory for {supplier_id}")
+    moq_column = next((col for col, heading, *_ in material["head"][0] if heading.casefold() == "moq"), None)
+    for _, row in members:
+        moq = next((value for col, value, *_ in row["cells"] if col == moq_column), "")
+        directory = by_moq.get(" ".join(moq.casefold().split()))
+        row["coaId"] = directory or supplier_id
+        material["coaPaths"][row["coaId"]] = [directory] if directory else shared
+        if directory:
+            material["separateCoas"] = True
+
+
 def assign_coas(catalogue, root, previous_catalogue, pins=(), retire=()):
     registry = read_registry(root, previous_catalogue)
     directory_owners = {}
@@ -126,9 +147,7 @@ def assign_coas(catalogue, root, previous_catalogue, pins=(), retire=()):
                 directory_owners[supplier_id] = supplier_id
             record = registry[supplier_id]
             record["aliases"] = sorted(set(record["aliases"]) | group["aliases"])
-            material["coaPaths"][supplier_id] = record["directories"]
-            for _, row in group["members"]:
-                row["coaId"] = supplier_id
+            set_coa_paths(material, supplier_id, record, group["members"])
             active.add(supplier_id)
 
     if pinned:

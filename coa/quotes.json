@@ -8,7 +8,10 @@
       "directories": [
         "AA-01-411cbc0ebf7c42d4",
         "AA-01-2fc603ed7fc25c64"
-      ]
+      ],
+      "directoryByMoq": {
+        "the minimum order quantity is one full 20gp container, the loading quantity is 13 tons.": "AA-01-2fc603ed7fc25c64"
+      }
     },
     "AA-01-46928932a1853dce": {
       "aliases": [
