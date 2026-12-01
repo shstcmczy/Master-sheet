@@ -168,14 +168,14 @@ def build(workbook_path, root, version=None, pins=(), retire=()):
         "categories": categories, "materials": materials, "quotes": quotes.total(),
         "version": version, "filename": workbook_path.name,
     }
-    registry = assign_coas(db, root, pins, retire)
+    registry = assign_coas(db, root, old, pins, retire)
     serialized = json.dumps(db, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     page = replace_script(page, "workbook-data", serialized)
     page = replace_script(page, "workbook-file", base64.b64encode(raw).decode("ascii"))
     save_registry(root, registry)
     index_path.write_text(page, encoding="utf-8")
     print(f"{len(categories)} categories, {len(materials)} materials, {quotes.total()} supplier quote rows")
-    print(f"{sum('coaId' in row for m in materials for row in m['rows'])} active COA upload links")
+    print(f"{sum(len(m['coaPaths']) for m in materials)} supplier COA upload links")
 
 
 if __name__ == "__main__":
