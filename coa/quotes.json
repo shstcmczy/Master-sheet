@@ -9,8 +9,11 @@
         "AA-01-411cbc0ebf7c42d4",
         "AA-01-2fc603ed7fc25c64"
       ],
-      "directoryByMoq": {
-        "the minimum order quantity is one full 20gp container, the loading quantity is 13 tons.": "AA-01-2fc603ed7fc25c64"
+      "directoryByColumn": {
+        "column": "MOQ",
+        "values": {
+          "the minimum order quantity is one full 20gp container, the loading quantity is 13 tons.": "AA-01-2fc603ed7fc25c64"
+        }
       }
     },
     "AA-01-46928932a1853dce": {
@@ -425,7 +428,14 @@
         "MN-01-d17195fe884278c7",
         "MN-01-42e9ef6088b08cc5",
         "MN-01-997c0e4dceb58b61"
-      ]
+      ],
+      "directoryByColumn": {
+        "column": "Specification",
+        "values": {
+          "dihydrate": "MN-01-997c0e4dceb58b61",
+          "monohydrate": "MN-01-42e9ef6088b08cc5"
+        }
+      }
     },
     "MN-02-2520cd2cf8f3972a": {
       "aliases": [

@@ -70,20 +70,27 @@ def has_attachments(root, folders):
 
 
 def set_coa_paths(material, supplier_id, record, members):
-    by_moq = record.get("directoryByMoq", {})
-    if not by_moq:
+    split = record.get("directoryByColumn")
+    if not split:
         material["coaPaths"][supplier_id] = record["directories"]
         for _, row in members:
             row["coaId"] = supplier_id
         return
-    alternate_directories = set(by_moq.values())
+    by_value = split["values"]
+    alternate_directories = set(by_value.values())
     shared = [folder for folder in record["directories"] if folder not in alternate_directories]
     if supplier_id not in shared or not alternate_directories.issubset(record["directories"]):
-        raise ValueError(f"Invalid MOQ-specific COA directory for {supplier_id}")
-    moq_column = next((col for col, heading, *_ in material["head"][0] if heading.casefold() == "moq"), None)
+        raise ValueError(f"Invalid separate COA directory for {supplier_id}")
+    column_name = split["column"]
+    matching_column = next(
+        (col for col, heading, *_ in material["head"][0] if heading.casefold() == column_name.casefold()),
+        None,
+    )
+    if matching_column is None:
+        raise ValueError(f"Missing COA matching column {column_name!r} for {supplier_id}")
     for _, row in members:
-        moq = next((value for col, value, *_ in row["cells"] if col == moq_column), "")
-        directory = by_moq.get(" ".join(moq.casefold().split()))
+        value = next((value for col, value, *_ in row["cells"] if col == matching_column), "")
+        directory = by_value.get(" ".join(value.casefold().split()))
         row["coaId"] = directory or supplier_id
         material["coaPaths"][row["coaId"]] = [directory] if directory else shared
         if directory:
