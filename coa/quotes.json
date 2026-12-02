@@ -351,7 +351,13 @@
       "directories": [
         "FL-01-12d2fe5ec5997a1e",
         "FL-01-21f9313160b9a4a9"
-      ]
+      ],
+      "directoryByColumn": {
+        "column": "Quality Standard",
+        "values": {
+          "20%": "FL-01-21f9313160b9a4a9"
+        }
+      }
     },
     "FL-01-37db454d1998d49a": {
       "aliases": [
@@ -361,7 +367,13 @@
       "directories": [
         "FL-01-37db454d1998d49a",
         "FL-01-c6154b814df412f7"
-      ]
+      ],
+      "directoryByColumn": {
+        "column": "Quality Standard",
+        "values": {
+          "50% (winterized oil)": "FL-01-c6154b814df412f7"
+        }
+      }
     },
     "FL-01-caaccfd9e447fe27": {
       "aliases": [
@@ -371,7 +383,13 @@
       "directories": [
         "FL-01-caaccfd9e447fe27",
         "FL-01-17e58e88a9d17072"
-      ]
+      ],
+      "directoryByColumn": {
+        "column": "Quality Standard",
+        "values": {
+          "20%": "FL-01-17e58e88a9d17072"
+        }
+      }
     },
     "FL-01-d0cabd42c2f6d42f": {
       "aliases": [
@@ -381,7 +399,13 @@
       "directories": [
         "FL-01-d0cabd42c2f6d42f",
         "FL-01-5f674cf2cd387eaa"
-      ]
+      ],
+      "directoryByColumn": {
+        "column": "Quality Standard",
+        "values": {
+          "20%": "FL-01-5f674cf2cd387eaa"
+        }
+      }
     },
     "MN-01-05cdb56779c1b72f": {
       "aliases": [
