@@ -113,21 +113,24 @@ def home_categories(workbook, workbook_path):
 
 
 def order_ashwagandha_quotes(material):
+    order = (
+        "PE-09-5222ed5d4260959d",  # Jiahe 2.5%
+        "PE-09-32502129e8208c1a",  # Jiahe 5%
+        "PE-09-62b02e7e1fa969a0",  # Huaze 5%
+    )
     rows = material["rows"]
-    positions = {row.get("coaId"): position for position, row in enumerate(rows)}
-    jiahe = positions.get("PE-09-5222ed5d4260959d")
-    huaze = positions.get("PE-09-62b02e7e1fa969a0")
-    if jiahe is None or huaze is None or jiahe < huaze:
-        return
-
-    numbers = [
-        next((cell for cell in rows[position]["cells"] if cell[0] == 1 and cell[2:] == [1, 1]), None)
-        for position in (jiahe, huaze)
+    selected = [
+        (position, row, row["cells"][0])
+        for position, row in enumerate(rows)
+        if row.get("coaId") in order
     ]
-    if not all(numbers):
+    if any(cell[0] != 1 or cell[2:] != [1, 1] for _, _, cell in selected):
         return
-    numbers[0][1], numbers[1][1] = numbers[1][1], numbers[0][1]
-    rows[jiahe], rows[huaze] = rows[huaze], rows[jiahe]
+    positions_and_numbers = [(pos, cell[1]) for pos, _, cell in selected]
+    ordered = sorted(selected, key=lambda item: order.index(item[1]["coaId"]))
+    for (position, number), (_, row, cell) in zip(positions_and_numbers, ordered):
+        cell[1] = number
+        rows[position] = row
 
 
 def build(workbook_path, root, version=None, pins=(), retire=()):
