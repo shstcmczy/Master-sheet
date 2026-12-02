@@ -635,7 +635,13 @@
       "directories": [
         "PE-01-9bba34093214e7b7",
         "PE-01-14905acfc282869a"
-      ]
+      ],
+      "directoryByColumn": {
+        "column": "Content",
+        "values": {
+          "90%": "PE-01-14905acfc282869a"
+        }
+      }
     },
     "PE-01-c2098c3fab8abbef": {
       "aliases": [
