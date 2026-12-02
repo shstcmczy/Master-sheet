@@ -112,6 +112,24 @@ def home_categories(workbook, workbook_path):
             yield {"key": en, "en": en, "zh": zh}
 
 
+def order_ashwagandha_quotes(material):
+    rows = material["rows"]
+    positions = {row.get("coaId"): position for position, row in enumerate(rows)}
+    jiahe = positions.get("PE-09-5222ed5d4260959d")
+    huaze = positions.get("PE-09-62b02e7e1fa969a0")
+    if jiahe is None or huaze is None or jiahe < huaze:
+        return
+
+    numbers = [
+        next((cell for cell in rows[position]["cells"] if cell[0] == 1 and cell[2:] == [1, 1]), None)
+        for position in (jiahe, huaze)
+    ]
+    if not all(numbers):
+        return
+    numbers[0][1], numbers[1][1] = numbers[1][1], numbers[0][1]
+    rows[jiahe], rows[huaze] = rows[huaze], rows[jiahe]
+
+
 def build(workbook_path, root, version=None, pins=(), retire=()):
     index_path = root / "index.html"
     page = index_path.read_text(encoding="utf-8")
@@ -169,6 +187,10 @@ def build(workbook_path, root, version=None, pins=(), retire=()):
         "version": version, "filename": workbook_path.name,
     }
     registry = assign_coas(db, root, old, pins, retire)
+    for material in materials:
+        if material["id"] == "PE-09":
+            order_ashwagandha_quotes(material)
+            break
     serialized = json.dumps(db, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     page = replace_script(page, "workbook-data", serialized)
     page = replace_script(page, "workbook-file", base64.b64encode(raw).decode("ascii"))
