@@ -678,7 +678,13 @@
       "directories": [
         "PE-03-6565e3f91e31b926",
         "PE-03-e130b37d300afb4e"
-      ]
+      ],
+      "directoryByColumn": {
+        "column": "Specification",
+        "values": {
+          "50%": "PE-03-e130b37d300afb4e"
+        }
+      }
     },
     "PE-03-ad225c3e2b204eca": {
       "aliases": [
@@ -859,7 +865,13 @@
       "directories": [
         "PE-09-0565a4bd6d2367e5",
         "PE-09-5664f5525750bbba"
-      ]
+      ],
+      "directoryByColumn": {
+        "column": "Specification",
+        "values": {
+          "5%": "PE-09-5664f5525750bbba"
+        }
+      }
     },
     "PE-09-32502129e8208c1a": {
       "aliases": [
@@ -869,7 +881,13 @@
       "directories": [
         "PE-09-32502129e8208c1a",
         "PE-09-5222ed5d4260959d"
-      ]
+      ],
+      "directoryByColumn": {
+        "column": "Specification",
+        "values": {
+          "2.5%": "PE-09-5222ed5d4260959d"
+        }
+      }
     },
     "PE-09-62b02e7e1fa969a0": {
       "aliases": [
@@ -1365,7 +1383,13 @@
       "directories": [
         "PE-28-05844e66c27cdc91",
         "PE-28-5c6bc612568d12d8"
-      ]
+      ],
+      "directoryByColumn": {
+        "column": "Specification",
+        "values": {
+          "20%": "PE-28-5c6bc612568d12d8"
+        }
+      }
     },
     "PE-28-11f759e29bff66d4": {
       "aliases": [
@@ -1393,7 +1417,13 @@
       "directories": [
         "PE-28-5d8144c845771a8f",
         "PE-28-544e5b1d485c08ab"
-      ]
+      ],
+      "directoryByColumn": {
+        "column": "Specification",
+        "values": {
+          "95%": "PE-28-544e5b1d485c08ab"
+        }
+      }
     },
     "PE-28-e065802e4ad36ffb": {
       "aliases": [
