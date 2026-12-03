@@ -1849,7 +1849,13 @@
       "directories": [
         "PT-09-88b50dcf31345a01",
         "PT-09-3737f55a5c79519f"
-      ]
+      ],
+      "directoryByColumn": {
+        "column": "Protein Content",
+        "values": {
+          "80%": "PT-09-3737f55a5c79519f"
+        }
+      }
     },
     "PT-10-f33dc5533c280c78": {
       "aliases": [
