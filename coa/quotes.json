@@ -810,7 +810,8 @@
       ],
       "directories": [
         "PE-07-e467571d4d23df96"
-      ]
+      ],
+      "retired": true
     },
     "PE-07-f678bff14064d80b": {
       "aliases": [
