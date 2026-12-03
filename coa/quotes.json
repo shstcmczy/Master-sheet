@@ -1756,7 +1756,13 @@
       "directories": [
         "PT-06-3cbf378379abbf4a",
         "PT-06-72e6fc7f5fdf9e97"
-      ]
+      ],
+      "directoryByColumn": {
+        "column": "Protein Content",
+        "values": {
+          "90%": "PT-06-72e6fc7f5fdf9e97"
+        }
+      }
     },
     "PT-06-aad2767ddc17edbc": {
       "aliases": [
@@ -1776,7 +1782,13 @@
         "PT-06-d30b77d721cedcb5",
         "PT-06-108c4876333c37d5",
         "PT-06-3626e8eca4c8bcb8"
-      ]
+      ],
+      "directoryByColumn": {
+        "column": "Protein Content",
+        "values": {
+          "90%": "PT-06-3626e8eca4c8bcb8"
+        }
+      }
     },
     "PT-06-eff8da6e1145df15": {
       "aliases": [
@@ -1786,7 +1798,13 @@
       "directories": [
         "PT-06-eff8da6e1145df15",
         "PT-06-9c8b95947db9f464"
-      ]
+      ],
+      "directoryByColumn": {
+        "column": "Protein Content",
+        "values": {
+          "90%": "PT-06-9c8b95947db9f464"
+        }
+      }
     },
     "PT-07-60ad05ea83335a13": {
       "aliases": [
