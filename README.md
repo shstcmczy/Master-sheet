@@ -5,7 +5,7 @@ Materials Sourcing
 
 在报价明细上点击对应供应商的「添加 COA」，登录拥有仓库写入权限的 GitHub 账号。同一原料下，该供应商的所有 MOQ 共用一个上传目录。将批号写入唯一文件名，如 `LOT-2026-1201.pdf`，提交到 `main`。以后可继续向同一目录添加其他批次。已有报价目录中的 COA 会集中显示在对应供应商的 COA 栏。
 
-提交后由现有 GitHub Pages 流程发布。部署完成后刷新报价页，点击文件名查看 COA。支持 PDF、PNG、JPEG、WebP、GIF、AVIF、BMP 和 TIFF。仓库和文件均公开。
+提交后由现有 GitHub Pages 流程发布。部署完成后刷新报价页，点击文件名打开或下载 COA。支持 PDF、Word（.doc、.docx）、PNG、JPEG、WebP、GIF、AVIF、BMP 和 TIFF。仓库和文件均公开。
 
 ## 更新 Materials Master
 

@@ -3,7 +3,7 @@ layout: null
 permalink: /coa/manifest.json
 ---
 [
-{%- assign extensions = '.pdf,.png,.jpg,.jpeg,.webp,.gif,.avif,.bmp,.tif,.tiff' | split: ',' -%}
+{%- assign extensions = '.pdf,.doc,.docx,.png,.jpg,.jpeg,.webp,.gif,.avif,.bmp,.tif,.tiff' | split: ',' -%}
 {%- assign separator = '' -%}
 {%- for file in site.static_files -%}
   {%- assign prefix = file.path | slice: 0, 5 -%}

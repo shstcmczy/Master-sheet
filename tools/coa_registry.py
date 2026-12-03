@@ -8,7 +8,7 @@ import unicodedata
 
 MATERIAL_ID = re.compile(r"[A-Z]{2}-\d{2,}")
 QUOTE_ID = re.compile(r"[A-Z]{2}-\d{2,}-[0-9a-f]{16}")
-FILES = {".pdf", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif", ".bmp", ".tif", ".tiff"}
+FILES = {".pdf", ".doc", ".docx", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif", ".bmp", ".tif", ".tiff"}
 
 
 def supplier_alias(value):

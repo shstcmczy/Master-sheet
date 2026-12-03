@@ -274,7 +274,7 @@ const copy = {
     foot:"数据来源", quoteRegion:"供应商报价表，可横向滚动",
     addCoa:"添加 COA", coaFiles:"已上传的 COA", coaUnavailable:"暂时无法载入 COA 列表。",
     coaShared:"同一供应商的各档 MOQ 共用一个 COA 入口。",
-    coaHelp:"请在 GitHub 提交 PDF 或图片，并在文件名中注明批号。文件公开显示，部署后刷新本页查看。",
+    coaHelp:"请在 GitHub 提交 PDF、Word（.doc 或 .docx）或图片，并在文件名中注明批号。文件公开显示，部署后刷新本页查看。",
   },
   en: {
     title:"Raw Material Quotations", download:"Download Excel", language:"Interface language", version:"Workbook date",
@@ -289,7 +289,7 @@ const copy = {
     foot:"Data source", quoteRegion:"Supplier quotation table, scroll horizontally",
     addCoa:"Add COA", coaFiles:"Uploaded COAs", coaUnavailable:"The COA list could not be loaded.",
     coaShared:"Each supplier uses one COA upload link across all MOQ tiers. ",
-    coaHelp:"Submit a PDF or image on GitHub and include the lot number in the filename. Files are public. Refresh after deployment.",
+    coaHelp:"Submit a PDF, Word document (.doc or .docx), or image on GitHub and include the lot number in the filename. Files are public. Refresh after deployment.",
   },
 };
 const headerLabels = new Map([
@@ -306,7 +306,7 @@ const materialById = new Map(db.materials.map(material => [material.id, material
 const categoryByKey = new Map(db.categories.map(category => [category.key, category]));
 const coaUpload = "https://github.com/shstcmczy/Master-sheet/upload/main/coa/";
 const coaIdPattern = /^[A-Z]{2}-\d{2,}-[0-9a-f]{16}$/;
-const coaFilePattern = /\.(?:pdf|png|jpe?g|webp|gif|avif|bmp|tiff?)$/i;
+const coaFilePattern = /\.(?:pdf|docx?|png|jpe?g|webp|gif|avif|bmp|tiff?)$/i;
 let coaFilesRequest;
 const pageSize = 12;
 const normalize = value => value.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
