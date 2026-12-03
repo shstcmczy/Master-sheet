@@ -598,7 +598,13 @@
       "directories": [
         "PB-01-f9e17e61117e3360",
         "PB-01-da34c56d78a92243"
-      ]
+      ],
+      "directoryByColumn": {
+        "column": "Specification",
+        "values": {
+          "3\u00d71011cfu/g": "PB-01-da34c56d78a92243"
+        }
+      }
     },
     "PE-01-49b1afdecaff431d": {
       "aliases": [
