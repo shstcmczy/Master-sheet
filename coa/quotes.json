@@ -1783,12 +1783,20 @@
         "PT-06-108c4876333c37d5",
         "PT-06-3626e8eca4c8bcb8"
       ],
-      "directoryByColumn": {
-        "column": "Protein Content",
-        "values": {
-          "90%": "PT-06-3626e8eca4c8bcb8"
+      "directoryRules": [
+        {
+          "column": "Protein Content",
+          "values": {
+            "90%": "PT-06-3626e8eca4c8bcb8"
+          }
+        },
+        {
+          "column": "Remarks",
+          "values": {
+            "use rice protein meal moq 1mt,500 mess.this rice protein: slightly higher heavy metals, compliant with southeast & south asia export standards, cost-effective.": "PT-06-108c4876333c37d5"
+          }
         }
-      }
+      ]
     },
     "PT-06-eff8da6e1145df15": {
       "aliases": [

@@ -70,27 +70,37 @@ def has_attachments(root, folders):
 
 
 def set_coa_paths(material, supplier_id, record, members):
-    split = record.get("directoryByColumn")
-    if not split:
+    single_rule = record.get("directoryByColumn")
+    rules = record.get("directoryRules", [single_rule] if single_rule else [])
+    if not rules:
         material["coaPaths"][supplier_id] = record["directories"]
         for _, row in members:
             row["coaId"] = supplier_id
         return
-    by_value = split["values"]
-    alternate_directories = set(by_value.values())
+
+    columns = {heading.casefold(): col for col, heading, *_ in material["head"][0]}
+    by_column = {}
+    for rule in rules:
+        column_name = rule["column"]
+        column = columns.get(column_name.casefold())
+        if column is None:
+            raise ValueError(f"Missing COA matching column {column_name!r} for {supplier_id}")
+        by_column.setdefault(column, {}).update(rule["values"])
+    alternate_directories = {directory for values in by_column.values() for directory in values.values()}
     shared = [folder for folder in record["directories"] if folder not in alternate_directories]
     if supplier_id not in shared or not alternate_directories.issubset(record["directories"]):
         raise ValueError(f"Invalid separate COA directory for {supplier_id}")
-    column_name = split["column"]
-    matching_column = next(
-        (col for col, heading, *_ in material["head"][0] if heading.casefold() == column_name.casefold()),
-        None,
-    )
-    if matching_column is None:
-        raise ValueError(f"Missing COA matching column {column_name!r} for {supplier_id}")
+
     for _, row in members:
-        value = next((value for col, value, *_ in row["cells"] if col == matching_column), "")
-        directory = by_value.get(" ".join(value.casefold().split()))
+        matches = set()
+        for col, value, *_ in row["cells"]:
+            if col in by_column:
+                directory = by_column[col].get(" ".join(value.casefold().split()))
+                if directory:
+                    matches.add(directory)
+        if len(matches) > 1:
+            raise ValueError(f"Conflicting COA directories for an offer from {supplier_id}")
+        directory = next(iter(matches), None)
         row["coaId"] = directory or supplier_id
         material["coaPaths"][row["coaId"]] = [directory] if directory else shared
         if directory:
