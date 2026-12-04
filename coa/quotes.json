@@ -1928,7 +1928,13 @@
       "directories": [
         "SW-01-bb59665cc075e3b6",
         "SW-01-b059cb2b972ec0bc"
-      ]
+      ],
+      "directoryByColumn": {
+        "column": "Specification",
+        "values": {
+          "v30": "SW-01-b059cb2b972ec0bc"
+        }
+      }
     },
     "SW-02-5bba3df1cd1e3cb5": {
       "aliases": [
