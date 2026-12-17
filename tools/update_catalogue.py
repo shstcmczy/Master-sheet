@@ -155,7 +155,12 @@ def build(workbook_path, root, version=None, pins=(), retire=()):
         if cached_count is not None and cached_count != quote["count"]:
             raise ValueError(f"Cached quote count differs from actual count for {id_}")
         prior = prior_names.get(id_)
-        names = prior["names"] if prior and prior["name"] == name else {"en": name, "zh": ""}
+        if prior and prior["name"] == name:
+            names = prior["names"]
+        else:
+            bilingual = re.fullmatch(r"(.+?)\s+([\u3400-\u9fff].*)", name)
+            english, chinese = bilingual.groups() if bilingual else (name, "")
+            names = {"en": english, "zh": chinese}
         materials.append({
             **quote, "id": id_, "name": name, "names": names, "category": category,
             "unit": text(unit), "source": text(source),
