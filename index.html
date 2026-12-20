@@ -134,44 +134,142 @@ table{border-collapse:separate;border-spacing:0;width:100%}
   .hero{padding:29px 26px}
   .catalogue td,.catalogue th{padding:9px}
 }
-@media (max-width:680px){
+.mobile-category,.view-switch,.offer-list,.mobile-help,.quote-count{display:none}
+@media screen and (max-width:900px){
+  body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .wrap{width:calc(100% - 24px)}
-  .top-inner{min-height:58px}
+  .top-inner{min-height:60px;gap:4px}
   .brand{font-size:14px;gap:7px}
-  .brand-mark{width:28px;height:28px;border-radius:7px}
+  .brand-mark{width:28px;height:28px;border-radius:8px}
   .actions{gap:6px}
-  .language button{min-width:27px;padding-inline:4px}
-  .download{padding:7px 8px;font-size:12px;gap:6px}
-  .hero{margin-top:14px;margin-bottom:13px;min-height:0;padding:22px 17px;display:block;border-radius:15px}
-  .hero h1{margin-bottom:8px}
-  .hero p{font-size:11px}
-  .stats{margin-top:17px;grid-template-columns:repeat(3,minmax(0,1fr))}
-  .stats div{padding:9px 10px}
-  .stats dt{font-size:11px}
+  .language{padding:2px}
+  .language button{min-width:34px;min-height:34px;padding:4px}
+  .download{min-height:40px;padding:6px 10px;gap:7px;font-size:13px}
+  .download span[data-t]{display:none}
+  .download::after{content:"Excel"}
+  .hero{display:block;min-height:0;margin:12px 0;padding:18px;border-radius:15px}
+  .hero h1{font-size:26px;margin:0;letter-spacing:-.025em}
+  .hero p{margin-top:7px;font-size:12px}
+  #filename,.hero p span+span::before{display:none}
+  .stats{display:flex;gap:18px;margin:12px 0 0}
+  .stats div{display:flex;align-items:baseline;flex-direction:row-reverse;gap:5px;background:none;padding:0;border:0;backdrop-filter:none}
+  .stats dd{font-size:20px;margin:0}
+  .stats dt{font-size:12px}
   .browser{display:block}
-  .sidebar{margin-bottom:13px;padding:11px 10px 8px}
-  .sidebar h2{margin:0 3px 6px;font-size:13px}
-  .category-list{display:flex;overflow-x:auto;padding:0 2px 4px;gap:5px}
-  .category{width:auto;flex:none;white-space:nowrap;min-height:33px;background:#f7faf8;padding:4px 7px;font-size:12px}
-  .category-count{min-width:19px}
-  .list-header{align-items:stretch;display:flex;flex-direction:column;gap:10px;padding:13px 12px}
-  .list-header h2{font-size:18px}
-  .search{flex:auto;min-width:0}
-  .catalogue td,.catalogue th{padding:8px 5px;font-size:11px}
-  .catalogue .alternate,.catalogue .supplier-hit{font-size:10px}
-  .catalogue th:first-child,.catalogue td:first-child{padding-left:8px}
-  .catalogue th:last-child,.catalogue td:last-child{padding-right:8px}
-  .catalogue .unit{padding:2px 3px;font-size:10px}
-  .row-link{width:22px;height:23px}
-  .pager{padding-inline:10px}
-  .detail{padding-top:15px}
-  .detail-title{padding:16px;margin-bottom:11px}
-  .quote-heading{padding:13px 14px}
-  .quote-source{padding:12px 14px}
+  .sidebar,.list-header h2{display:none}
+  .list-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 6px;align-items:center;padding:12px 12px 8px;position:sticky;top:0;z-index:2;background:white;border-radius:15px 15px 0 0;border-bottom:1px solid var(--line)}
+  .list-header>div:first-child{grid-area:2/2}
+  .results{text-align:right;font-variant-numeric:tabular-nums}
+  .search{grid-area:1/1/2/3;min-width:0}
+  .search input{height:44px;font-size:16px;background:#f6f9f7;padding-left:38px}
+  .search input::placeholder{font-size:14px}
+  .magnify{top:14px;left:14px;width:13px;height:13px}
+  .magnify::after{top:10px;left:9px}
+  .clear{width:42px;height:42px;right:1px}
+  .mobile-category{display:block;position:relative;width:100%;min-width:0}
+  .mobile-category::after,.view-contact>summary::after{content:"";width:7px;height:7px;border:solid var(--teal);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+  .mobile-category::after{position:absolute;right:10px;top:15px}
+  #category-select{appearance:none;-webkit-appearance:none;background:#eaf4ee;border-radius:9px;border:0;width:100%;min-height:40px;color:var(--teal);font:650 16px/1.25 var(--font);padding:7px 25px 7px 10px;text-overflow:ellipsis}
+  .catalogue,.catalogue tbody{display:block}
+  .catalogue thead,.catalogue .row-link{display:none}
+  .catalogue tbody tr{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:13px 34px 13px 14px;border-bottom:1px solid #e5eee8}
+  .catalogue tbody tr::after{content:"";position:absolute;right:16px;top:calc(50% - 4px);width:8px;height:8px;border:solid #507567;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);pointer-events:none}
+  .catalogue tbody td:nth-child(n){display:block;padding:0;font-size:12px;border:0;text-align:left}
+  .catalogue tbody td:nth-child(2){grid-area:1/1/2/3;overflow-wrap:anywhere}
+  .catalogue tbody td:nth-child(3){grid-area:1/3/3/4;font-size:13px}
+  .catalogue tbody td:last-child{display:none}
+  .catalogue .name-link{font-size:16px;line-height:1.4;display:block}
+  .catalogue .name-link::after{content:"";position:absolute;inset:0;z-index:1}
+  .catalogue .alternate,.catalogue .supplier-hit{font-size:13px;margin-top:2px}
+  .catalogue .unit{font-size:11px;padding:2px 5px}
+  .quote-count{display:inline;font-weight:500}
+  .pager{padding:8px 12px;flex-wrap:wrap;border:0}
+  .pager button{height:42px;min-width:42px;font-size:22px}
+  .foot{overflow-wrap:anywhere}
+  .detail{padding-top:0;overflow-wrap:anywhere}
+  .crumbs{margin:0;min-height:46px;position:sticky;top:0;z-index:2;background:var(--bg);font-size:14px}
+  .crumbs a{display:flex;align-items:center;min-height:44px}
+  .crumbs{flex-wrap:nowrap}
+  .crumbs a:first-child{flex:none}
+  .crumbs a:last-of-type{min-width:0;line-height:1.3}
+  .detail-title{padding:16px 18px;margin:0;background:linear-gradient(115deg,#102f2b,#1c5446);color:white;border:0}
+  .detail-id{display:none}
+  .detail h1{margin:0;font-size:24px;letter-spacing:-.02em}
+  .detail .alt-title{margin-top:4px;color:#d3e7de;font-size:14px}
+  .detail-meta{margin-top:10px;gap:10px;color:#f1faf4}
+  .detail-meta .unit{color:#ddf8b4;background:#ffffff15}
+  .detail-title+.panel{border:0;box-shadow:none;background:none}
+  .quote-heading{padding:12px 2px 10px;gap:7px}
+  .quote-heading h2{font-size:17px}
+  .quote-heading>.desktop-help{display:none}
+  .quote-heading p{flex-basis:100%}
+  .view-switch{display:flex;background:#e4ede7;border-radius:10px;padding:3px}
+  .view-switch button{background:none;border:0;color:#466356;font-size:13px;border-radius:7px;padding:6px 14px;min-height:36px}
+  .view-switch button[aria-pressed=true]{background:white;color:#16473d;font-weight:700;box-shadow:0 1px 4px #12332519}
+  .quote-scroll{display:none;background:white;border:1px solid var(--line);border-radius:12px}
+  .table-view .quote-scroll{display:block}
+  .table-view .offer-list{display:none}
+  .offer-list{display:grid;gap:12px}
+  .offer{min-width:0;padding:14px 14px 0;border-radius:14px}
+  .offer.match{border-color:#649e81;box-shadow:inset 3px 0 #478767}
+  .offer h3{display:flex;gap:9px;align-items:baseline;margin:0;font-size:16px;line-height:1.4}
+  .offer-number{font:700 13px/22px var(--font);background:#e7f3eb;color:#1c5d4a;border-radius:6px;text-align:center;min-width:22px;padding:0 4px}
+  .offer-alias{color:var(--muted);margin:3px 0 0 31px;font-size:13px;line-height:1.4}
+  .offer-terms{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 10px;background:#f1f7f3;padding:10px 12px;border-radius:10px}
+  .offer-spec{flex:1 1 95px;line-height:1.45;font-weight:650}
+  .offer-spec.long{flex-basis:100%;font-weight:500}
+  .offer-label{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-bottom:2px}
+  .offer-prices{flex:auto;text-align:right}
+  .offer-price{font-variant-numeric:tabular-nums;color:#145a45;font-size:21px;font-weight:750;line-height:1.3}
+  .offer-price small{font-size:11px;font-weight:600;white-space:nowrap}
+  .offer-price+.offer-label{margin-top:6px}
+  .offer-note{font-size:14px;line-height:1.55;white-space:pre-line;margin:8px 0 12px;color:#344f46}
+  .offer-group .offer{border-radius:0;border-bottom:1px dashed #d9e7dd}
+  .offer-group .offer+.offer{padding-top:0}
+  .offer-group .offer+.offer:has(h3){padding-top:12px}
+  .offer-group .offer:last-of-type{border-bottom:0}
+  .offer-group{min-width:0}
+  .offer-group:has(.match){border-color:#649e81}
+  .offer-group .offer.match{box-shadow:none}
+  .offer-group .offer.match .offer-number{background:#c9ed87}
+  .offer-footer{margin:0 14px;display:flex;align-items:flex-start;justify-content:space-between;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line)}
+  .offer-footer a,.offer-footer summary,.mobile-help summary,.offer summary,.quote-source summary{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--teal);cursor:pointer;font-weight:650}
+  .view-contact{flex:1;min-width:0}
+  .view-contact summary{width:fit-content}
+  .view-contact[open] summary::after{transform:rotate(225deg)}
+  .view-contact p{margin:0}
+  .view-contact a{width:fit-content;text-decoration:underline;text-underline-offset:3px}
+  .offer-footer summary,.offer-footer a{font-size:14px}
+  .offer-footer summary::-webkit-details-marker{display:none}
+  .offer-footer .coa-add::before{content:"+";font-size:19px;font-weight:400}
+  .offer-footer .coa-files{order:-1;flex-basis:100%;gap:0;margin:0;border-bottom:1px solid #e5eee8}
+  .offer-footer .coa-files a{font-size:13px;padding:6px 0;line-height:1.4}
+  .offer-footer .coa-files a::before{content:"COA";white-space:nowrap;flex:none;font:700 11px/1.6 var(--font);background:#e7f3eb;color:#1f624c;border-radius:4px;padding:1px 5px}
+  .offer-footer .coa-files a::after{content:"";flex:none;width:8px;height:8px;border:solid currentColor;border-width:1.5px 1.5px 0 0;margin:0 4px 0 auto;transform:rotate(45deg)}
+  .offer-list>.offer-note{padding-inline:6px}
+  .mobile-help{display:block;margin:8px 4px}
+  .mobile-help summary,.offer summary,.quote-source summary{display:list-item;line-height:24px;padding-block:10px;font-size:13px}
+  .mobile-help p{margin:0;font-size:13px;color:var(--muted)}
+  .quote-source{border-top:1px solid var(--line);padding:14px 4px 0}
+  .quote-source dl{grid-template-columns:minmax(0,30%) minmax(0,1fr)}
 }
-@media (max-width:360px){
+@media screen and (max-width:370px){
   .brand{font-size:12px}
   .icon-download{display:none}
+  .download{padding-inline:7px}
+  .hero{padding:14px}
+  .stats{gap:10px}
+  .stats dt{font-size:11px}
+  .stats div{display:block}
+  html[lang=en] .list-header>div:first-child{max-width:100px}
+  html[lang=en] .results{line-height:1.5;text-wrap:balance}
+  html[lang=en] .search input::placeholder{font-size:12px}
+  .quote-heading h2{font-size:16px}
+  .view-switch button{padding-inline:11px}
+  .stats dd{font-size:18px}
+  .results{font-size:11px}
+  .pager{gap:4px}
+  .pager-buttons{gap:4px}
 }
 @media print{
   .actions,.sidebar,.search,.pager,.row-link,.foot,.crumbs{display:none}
@@ -222,9 +320,10 @@ table{border-collapse:separate;border-spacing:0;width:100%}
             <h2 id="list-title" tabindex="-1"></h2>
             <p class="results" id="results" aria-live="polite"></p>
           </div>
+          <div class="mobile-category"><select id="category-select"></select></div>
           <div class="search" role="search">
             <span class="magnify" aria-hidden="true"></span>
-            <input id="search" type="search" autocomplete="off" spellcheck="false">
+            <input id="search" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false">
             <button type="button" class="clear" id="clear" hidden><span aria-hidden="true">×</span></button>
           </div>
         </div>
@@ -263,7 +362,8 @@ const $ = (id) => document.getElementById(id);
 
 const copy = {
   zh: {
-    title:"原料报价目录", download:"下载 Excel", language:"切换语言", version:"底稿日期",
+    cards:"卡片", table:"表格", contact:"联系方式", help:"如何添加 COA？上传的文件将公开显示", remarks:"查看完整备注",
+    quoteCount:n => " 条报价", title:"原料报价目录", download:"下载 Excel", language:"切换语言", version:"底稿日期",
     categories:"按大类浏览", categoryPlural:"原料大类", all:"全部原料", materialPlural:"原料",
     quotePlural:"报价行数", id:"编号", material:"原料名称", unit:"原表价格单位", open:"打开报价明细",
     search:"搜索原料、编号或供应商", clear:"清除搜索", empty:"未找到匹配原料。可更换关键词或选择其他分类。",
@@ -277,7 +377,8 @@ const copy = {
     coaHelp:"请在 GitHub 提交 PDF、Word（.doc 或 .docx）或图片，并在文件名中注明批号。文件公开显示，部署后刷新本页查看。",
   },
   en: {
-    title:"Raw Material Quotations", download:"Download Excel", language:"Interface language", version:"Workbook date",
+    cards:"Cards", table:"Table", contact:"Contact", help:"How to add a COA · Files are public", remarks:"Full remarks",
+    quoteCount:n => n === 1 ? " quote" : " quotes", title:"Raw Material Quotations", download:"Download Excel", language:"Interface language", version:"Workbook date",
     categories:"Browse by category", categoryPlural:"Categories", all:"All materials", materialPlural:"Materials",
     quotePlural:"Quote rows", id:"ID", material:"Material", unit:"Original price unit", open:"Open quotation",
     search:"Search materials, IDs or suppliers", clear:"Clear search", empty:"No matching materials. Try another term or category.",
@@ -353,7 +454,16 @@ function fragment(route) {
   return encoded ? "#" + encoded : "#";
 }
 
+let directoryPosition;
+function restoreDirectory() {
+  if (!directoryPosition || !narrowScreen.matches) return;
+  const {cat,query,page,top} = directoryPosition;
+  if (state.cat === cat && state.query === query && state.page === page) window.scrollTo(0,top);
+}
+
 function setRoute(changes, {replace = false, scroll = false, focus = ""} = {}) {
+  if (!state.id && changes.id) directoryPosition = {...state, top:window.scrollY};
+  const returning = state.id && changes.id === "" && !("cat" in changes);
   state = {...state, ...changes};
   const target = fragment(state);
   if (target !== (location.hash || "#")) {
@@ -362,6 +472,7 @@ function setRoute(changes, {replace = false, scroll = false, focus = ""} = {}) {
   }
   render();
   if (scroll) window.scrollTo(0, 0);
+  if (returning) restoreDirectory();
   if (focus) $(focus).focus({preventScroll:true});
 }
 
@@ -382,6 +493,13 @@ const includesEvery = (value, terms) => terms.every(term => value.includes(term)
 
 function renderCategories() {
   const container = $("category-list");
+  const select = $("category-select");
+  select.setAttribute("aria-label", t.categories);
+  if (!select.options.length) {
+    for (const category of [{key:""}, ...db.categories]) select.add(new Option("",category.key));
+  }
+  for (const option of select.options) option.textContent = option.value ? categoryByKey.get(option.value)[state.locale] : t.all;
+  select.value = state.cat;
   if (!container.children.length) {
     for (const category of [{key:"", count:db.materials.length}, ...db.categories]) {
       const button = el("button", undefined, "category");
@@ -443,7 +561,9 @@ function renderDirectory() {
     const arrow = internalLink(el("a", "↗", "row-link"), open, "detail-title");
     arrow.setAttribute("aria-label", t.open + " · " + name);
     actionCell.append(arrow);
-    row.append(el("td", material.id, "id"), nameCell, el("td", material.count, "num"), unitCell, actionCell);
+    const count = el("td", material.count, "num");
+    count.append(el("span",t.quoteCount(material.count),"quote-count"));
+    row.append(el("td", material.id, "id"), nameCell, count, unitCell, actionCell);
     list.append(row);
   }
   $("material-rows").replaceChildren(list);
@@ -521,6 +641,7 @@ function renderCoaFiles(table, status, labels, coaPaths) {
       }
       if (list.childElementCount) cell.append(list);
     }
+    layoutOffers();
   });
 }
 
@@ -585,6 +706,130 @@ function quoteTable(material) {
   return {table, matched};
 }
 
+// Expand worksheet row spans for cards, including specifications shared across suppliers.
+function offerCards(material, table) {
+  const cards = el("div", undefined, "offer-list");
+  const columns = new Map();
+  for (const [col, raw, , width] of material.head[0]) {
+    for (let i = col; i < col + width; i++) columns.set(i, raw);
+  }
+  const ports = new Map(material.head.slice(1).flat().map(([col, raw]) => [col, raw]));
+  const groups = new Map();
+  const carried = new Map();
+  for (const [position, row] of material.rows.entries()) {
+    if (row.note) {
+      cards.append(el("p", row.cells.map(c => c[1]).join(" "), "offer-note"));
+      continue;
+    }
+    const values = new Map();
+    for (const [col, {until, value}] of carried) if (position < until) values.set(col, value);
+    for (const [col, value, span] of row.cells) {
+      values.set(col, value.trim());
+      if (span > 1) carried.set(col, {until:position + span, value:value.trim()});
+    }
+    const fields = new Map([...columns].map(([col, raw]) => [raw, values.get(col)]));
+    const supplier = [values.get(2),values.get(3)].filter(Boolean);
+    if (state.locale === "en") supplier.reverse();
+    const key = row.coaId || position;
+    let group = groups.get(key);
+    if (!group || group !== cards.lastChild) {
+      group = el("section", undefined, "offer-group panel");
+      const footer = el("div", undefined, "offer-footer");
+      if (!groups.has(key)) {
+        groups.set(key, group);
+        if (coaIdPattern.test(key)) footer.dataset.forCoa = key;
+      }
+      group.append(footer);
+      cards.append(group);
+    }
+    const offer = el("article", undefined, "offer");
+    const tableRow = table.tBodies[0].rows[position];
+    if (tableRow.classList.contains("match")) offer.classList.add("match");
+    if (row.cells.some(([col]) => col === 1) || !group.querySelector(".offer")) {
+      const name = el("h3");
+      name.append(el("span", values.get(1), "offer-number"), el("span",supplier[0]));
+      offer.append(name);
+      if (supplier[1]) offer.append(el("p",supplier[1],"offer-alias"));
+    }
+    const terms = el("div", undefined, "offer-terms");
+    const prices = el("div", undefined, "offer-prices");
+    for (const [col, raw] of columns) {
+      const value = values.get(col);
+      if (!value || col <= 3 || ["Incoterms","Remarks","Contact Person","Designation","Mobile Phone Number /WeChat"].includes(raw)) continue;
+      if (/^Unit Price/i.test(raw)) {
+        const tradeTerm = ports.get(col) || fields.get("Incoterms") || headerText(raw);
+        prices.append(el("span", tradeTerm, "offer-label"));
+        const price = el("div", value, "offer-price");
+        if (value !== "/" && value !== "—") price.append(el("small", " " + material.unit));
+        prices.append(price);
+      } else {
+        const spec = el("div", undefined, "offer-spec" + (value.length > 35 ? " long" : ""));
+        spec.append(el("span", raw === "MOQ" ? "MOQ" : headerText(raw), "offer-label"), el("span",value));
+        terms.append(spec);
+      }
+    }
+    if (prices.childElementCount) terms.append(prices);
+    if (terms.childElementCount) offer.append(terms);
+    const note = fields.get("Remarks");
+    const sharedNote = row.cells.some(([col, , span]) => columns.get(col) === "Remarks" && span > 1)
+      && material.rows[position + 1]?.coaId === key;
+    if (note && !sharedNote) {
+      const text = el("p", note, "offer-note");
+      if (note.length > 180) {
+        const details = el("details");
+        details.append(el("summary", t.remarks),text);
+        offer.append(details);
+      } else offer.append(text);
+    }
+    const footer = group.lastElementChild;
+    const person = [fields.get("Contact Person"),fields.get("Designation")].filter(Boolean).join(" · ");
+    const phone = fields.get("Mobile Phone Number /WeChat");
+    const signature = JSON.stringify([person, phone]);
+    if ((person || phone) && footer.dataset.contact !== signature) {
+      const contact = el("details", undefined, "view-contact");
+      contact.append(el("summary", t.contact));
+      if (person) contact.append(el("p",person));
+      if (phone) {
+        const number = phone.replace(/[\s()-]/g,"");
+        if (/^\+?\d{6,15}$/.test(number)) {
+          const dial = el("a",phone);
+          dial.href = "tel:" + number;
+          contact.append(dial);
+        } else contact.append(el("p",phone));
+      }
+      if (!footer.dataset.contact) {
+        footer.dataset.contact = signature;
+        footer.append(contact);
+      } else offer.append(contact);
+    }
+    group.insertBefore(offer,footer);
+  }
+  return cards;
+}
+
+// Keep a single COA upload target and file list per ID when switching views.
+const narrowScreen = window.matchMedia("screen and (max-width:900px)");
+let useTable = false;
+function layoutOffers(printing = false) {
+  const panel = $("offer-panel");
+  if (!panel) return;
+  const showCards = narrowScreen.matches && !useTable && !printing;
+  panel.classList.toggle("table-view", !showCards);
+  for (const button of panel.querySelectorAll("[data-view]")) {
+    button.setAttribute("aria-pressed", (button.dataset.view === "cards") === showCards);
+  }
+  for (const cell of panel.querySelectorAll("td[data-coa-id]")) {
+    const slot = panel.querySelector('[data-for-coa="' + cell.dataset.coaId + '"]');
+    if (!slot) continue;
+    const [from, to] = showCards ? [cell, slot] : [slot, cell];
+    to.append(...from.querySelectorAll(".coa-add,.coa-files"));
+  }
+}
+if (narrowScreen.addEventListener) narrowScreen.addEventListener("change", () => layoutOffers());
+else narrowScreen.addListener(() => layoutOffers());
+window.addEventListener("beforeprint", () => layoutOffers(true));
+window.addEventListener("afterprint", () => layoutOffers());
+
 function renderDetail(material) {
   const [name, alternate] = names(material);
   const crumbs = el("nav", undefined, "crumbs");
@@ -604,13 +849,28 @@ function renderDetail(material) {
   if (alternate) titlePanel.append(el("p", alternate, "alt-title"));
   titlePanel.append(meta);
   const panel = el("div", undefined, "panel");
+  panel.id = "offer-panel";
   const heading = el("div", undefined, "quote-heading");
   const headingTitle = el("h2", t.details);
   headingTitle.id = "quote-title";
-  heading.append(headingTitle);
+  const views = el("div", undefined, "view-switch");
+  for (const [view,label] of [["cards",t.cards],["table",t.table]]) {
+    const button = el("button",label);
+    button.type = "button";
+    button.dataset.view = view;
+    button.addEventListener("click", () => {
+      useTable = view === "table";
+      layoutOffers();
+    });
+    views.append(button);
+  }
+  heading.append(headingTitle,views);
   const {table, matched} = quoteTable(material);
   if (matched) heading.append(el("p", t.suppliersHighlight));
-  heading.append(el("p", (material.separateCoas ? "" : t.coaShared) + t.coaHelp, "coa-help"));
+  const helpText = (material.separateCoas ? "" : t.coaShared) + t.coaHelp;
+  heading.append(el("p",helpText,"coa-help desktop-help"));
+  const help = el("details",undefined,"mobile-help");
+  help.append(el("summary",t.help),el("p",helpText));
   const coaStatus = el("p", undefined, "coa-help");
   coaStatus.setAttribute("role", "status");
   coaStatus.hidden = true;
@@ -630,8 +890,9 @@ function renderDetail(material) {
   }
   more.append(el("summary", t.trace), trace);
   source.append(more);
-  panel.append(heading, scrollArea, source);
+  panel.append(heading, scrollArea, offerCards(material,table), help, source);
   $("detail").replaceChildren(crumbs, titlePanel, panel);
+  layoutOffers();
   renderCoaFiles(table, coaStatus, t, material.coaPaths);
   document.title = name + " | Materials Master";
 }
@@ -644,9 +905,10 @@ function render() {
   for (const button of document.querySelectorAll("[data-locale]")) {
     button.setAttribute("aria-pressed", button.dataset.locale === state.locale);
   }
+  $("download").setAttribute("aria-label", t.download);
   $("language").setAttribute("aria-label", t.language);
   for (const key of ["search", "clear", "previous", "next"]) $(key).setAttribute("aria-label", t[key]);
-  $("search").placeholder = t.search;
+  $("search").placeholder = narrowScreen.matches && state.locale === "en" ? "Material, ID or supplier" : t.search;
   if ($("search").value !== state.query) $("search").value = state.query;
   $("version").textContent = t.version + " " + db.version;
   $("foot").textContent = t.foot + " · " + db.filename;
@@ -666,7 +928,10 @@ function syncRoute() {
   const routeChanged = next.id !== state.id;
   state = next;
   render();
-  if (routeChanged) window.scrollTo(0, 0);
+  if (routeChanged) {
+    window.scrollTo(0, 0);
+    if (!state.id) restoreDirectory();
+  }
 }
 
 $("filename").textContent = db.filename;
@@ -682,10 +947,23 @@ $("home-link").addEventListener("click", event => {
   event.preventDefault();
   setRoute({cat:"", page:0, id:"", query:""}, {scroll:true});
 });
+function showResults() {
+  if (narrowScreen.matches) document.querySelector(".list-header").parentElement.scrollIntoView({block:"start"});
+}
+$("category-select").addEventListener("change",event => {
+  setRoute({cat:event.target.value,page:0});
+  showResults();
+});
+$("search").addEventListener("keydown",event => {
+  if (event.key === "Enter" && !event.isComposing) {
+    event.target.blur();
+    showResults();
+  }
+});
 $("search").addEventListener("input", event => setRoute({query:event.target.value, page:0}, {replace:true}));
 $("clear").addEventListener("click", () => setRoute({query:"", page:0}, {replace:true, focus:"search"}));
-$("previous").addEventListener("click", () => setRoute({page:Math.max(state.page - 1, 0)}, {replace:true}));
-$("next").addEventListener("click", () => setRoute({page:state.page + 1}, {replace:true}));
+$("previous").addEventListener("click", () => { setRoute({page:Math.max(state.page - 1, 0)}, {replace:true}); showResults(); });
+$("next").addEventListener("click", () => { setRoute({page:state.page + 1}, {replace:true}); showResults(); });
 $("download").addEventListener("click", () => {
   const bytes = Uint8Array.from(atob($("workbook-file").textContent.trim()), char => char.charCodeAt(0));
   const file = new Blob([bytes], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
