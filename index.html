@@ -358,7 +358,10 @@ table{border-collapse:separate;border-spacing:0;width:100%}
   .compact thead th.supplier-name{width:20%}
   .compact thead th.contact-info{width:14%}
   .compact thead th.coa-heading{width:16%}
-  .compact thead th.spec-heading{width:10%}
+  .compact thead th.spec-heading{width:12%}
+  .compact thead th.wide-spec{width:13%}
+  .quote td[data-col="4"]:not(.long-moq),.quote th.spec-heading,.quote td[data-kind="trade"]{word-break:normal;overflow-wrap:break-word;text-wrap:balance}
+  .quote thead th.spec-heading{white-space:normal;word-break:keep-all}
   .compact thead th.long-moq{width:19%}
   .compact thead th.trade-heading{width:9%}
   .compact thead th.price-heading{width:10%;color:#114937;background:#e1f0e7}
@@ -374,7 +377,8 @@ table{border-collapse:separate;border-spacing:0;width:100%}
   .compact td[data-kind=remarks]{max-width:none}
   .compact tr:not(.quote-note) td[data-col="1"]{font-size:12px;color:var(--muted)}
   .quote:not(.compact){min-width:1240px}
-  .quote:not(.compact) td[data-col="4"]{min-width:100px}
+  .quote:not(.compact) td[data-col="4"],.quote:not(.compact) th.spec-heading{min-width:144px}
+  .quote:not(.compact) td.long-moq{min-width:200px}
   .quote:not(.compact) td[data-kind="trade"]{min-width:99px}
   .quote:not(.compact) td[data-kind="person"]{min-width:98px}
   .quote:not(.compact) td[data-col="2"],.quote:not(.compact) td[data-col="3"]{min-width:154px}
@@ -394,6 +398,7 @@ table{border-collapse:separate;border-spacing:0;width:100%}
   .compact .supplier-name strong{font-size:13px}
   .compact thead th:first-child{width:4.6%}
   .compact thead th.contact-info{width:13%}
+  .compact thead th.wide-spec{width:14%}
   .compact thead th.trade-heading{width:10%}
   .compact thead th.supplier-name{width:18%}
   .compact thead th.price-heading[colspan="2"]{width:21%}
@@ -981,6 +986,8 @@ function prepareComparison(table, material) {
   const contact = headers.find(([col, name]) => name === "Contact Person")?.[0];
   const longMoq = headers.some(([col, name]) => col === 4 && name === "MOQ")
     && material.rows.some(r => r.cells.some(([col,value]) => col === 4 && value.length > 40));
+  const wideSpec = material.rows.some(r => r.cells.some(([col,value]) =>
+    col === 4 && value.trim().split(/\s+/).some(word => word.length >= 10)));
   const first = table.tHead.rows[0];
   const labels = new Map(headers.map(([col, name],i) => [col, first.cells[i]]));
   const pairs = [
@@ -991,6 +998,7 @@ function prepareComparison(table, material) {
   for (const [col, raw] of headers) {
     const label = labels.get(col);
     if (col === 4) label.classList.add(longMoq ? "long-moq" : "spec-heading");
+    if (col === 4 && wideSpec && !longMoq) label.classList.add("wide-spec");
     if (/^Unit Price/i.test(raw)) label.classList.add("price-heading");
     if (raw === "Incoterms") {
       label.classList.add("trade-heading");
