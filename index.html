@@ -271,6 +271,140 @@ table{border-collapse:separate;border-spacing:0;width:100%}
   .pager{gap:4px}
   .pager-buttons{gap:4px}
 }
+.combined,.note-toggle,.file-total,.desktop-controls,.desktop-tip{display:none}
+@media screen and (max-width:900px){
+  #material-rows .file-total{display:none}
+}
+@media screen and (min-width:901px){
+  .compact .note-toggle{display:block;color:var(--teal);font-size:12px;font-weight:650;border:0;background:none;padding:5px 0 0}
+  .compact .note-toggle:hover{text-decoration:underline}
+  .compact .note-copy:not(.expanded){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+  .compact .quote-note td.combined{white-space:pre-line}
+  .wrap{width:min(1580px,calc(100% - clamp(32px,5vw,88px)))}
+  .top-inner{min-height:62px}
+  .hero{margin:18px 0;min-height:128px;padding:22px 28px;border-radius:16px}
+  .hero h1{font-size:clamp(28px,2.4vw,38px);margin-bottom:9px;letter-spacing:-.03em}
+  .stats{min-width:min(43%,440px)}
+  .stats div{padding:10px 16px}
+  .stats dd{font-size:29px}
+  .sidebar{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}
+  .browser{grid-template-columns:clamp(200px,17vw,244px) minmax(0,1fr);gap:16px}
+  .category{font-size:14px}
+  .category[aria-pressed=true]{background:#dff1e6;color:#15483c}
+  .list-header{position:sticky;top:0;z-index:3;background:white;border-radius:16px 16px 0 0;padding:14px 19px;border-bottom:1px solid var(--line)}
+  .search{flex-basis:min(48%,460px)}
+  .catalogue{table-layout:fixed}
+  .catalogue th{border-top:0;font-size:12px}
+  .catalogue th:first-child{width:10%}
+  .catalogue th:nth-child(3),.catalogue th:nth-child(5){width:12%}
+  .catalogue th:nth-child(4){width:16%}
+  .catalogue th:last-child{width:64px}
+  .catalogue .file-total{display:table-cell;font-size:12px;white-space:nowrap}
+  .catalogue td.file-total{font-size:13px;color:var(--teal);font-weight:650;font-variant-numeric:tabular-nums}
+  .catalogue td.file-total[data-count="0"]{color:#748780;font-weight:400}
+  .catalogue td{padding-block:8px;overflow-wrap:anywhere}
+  .catalogue .id,.catalogue .unit{font-size:12px}
+  .catalogue .alternate,.catalogue .supplier-hit{font-size:12px;margin-top:2px}
+  .catalogue .name-link{font-size:15px}
+  .catalogue tbody tr{position:relative}
+  .catalogue tbody tr:hover,.catalogue tbody tr:focus-within{background:#eff8f2}
+  .catalogue .name-link::after{content:"";position:absolute;inset:0;z-index:1}
+  .catalogue .row-link{position:relative;z-index:2}
+  .catalogue tbody tr:hover .row-link{background:var(--teal);color:white;border-color:var(--teal)}
+  .pager button{min-width:35px;height:33px}
+  .detail{padding-top:0}
+  .crumbs{min-height:46px;margin:0}
+  .detail-title{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 20px;padding:17px 22px;border:0;color:white;background:linear-gradient(110deg,#102f2b,#1d584b);margin:0 0 14px}
+  .detail-title::before{content:"";position:absolute;z-index:-1;inset:0 0 0 45%;background:radial-gradient(circle at 1px 1px,#caf1c72b 1px,transparent 1.2px) 0 0/16px 16px;mask-image:linear-gradient(90deg,transparent,#000)}
+  .detail-title .detail-id{display:none}
+  .detail h1{grid-area:1/1;font-size:clamp(24px,2.1vw,34px);margin:0;letter-spacing:-.02em}
+  .detail .alt-title{grid-column:1;margin:0;color:#d0e4da;font-size:14px;overflow-wrap:anywhere}
+  .detail-meta{grid-area:1/2/3/3;color:#fff;font-size:15px;gap:14px;margin:0;font-weight:600}
+  .detail-meta .unit{background:#ffffff16;color:#dcf4b1;padding:5px 10px;font-size:13px}
+  .quote-heading{padding:11px 17px;gap:8px 14px;justify-content:flex-start}
+  .quote-heading .desktop-help{display:none}
+  .desktop-controls{display:inline-flex;gap:2px;background:#eef4f0;padding:3px;border:1px solid #e1ebe4;border-radius:10px;margin-left:auto}
+  .desktop-controls button{font-weight:650;background:none;color:#466357;border:0;padding:5px 14px;border-radius:7px;font-size:13px}
+  .desktop-controls button[aria-pressed=true]{background:#fff;color:#154c40;box-shadow:0 1px 4px #0b38242b}
+  .desktop-controls button:hover{color:#142d28}
+  .desktop-tip{display:block;cursor:pointer;font-size:12px;color:var(--teal);font-weight:600;padding:4px 0;border:0;background:none}
+  .desktop-tip::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin:0 4px 0 8px}
+  .desktop-tip[aria-expanded=true]::after{transform:rotate(225deg)}
+  .quote-heading:has(.desktop-tip[aria-expanded=true]) .desktop-help{display:block}
+  .quote-scroll{max-height:max(380px,calc(100vh - 150px));scroll-padding-top:86px}
+  .quote thead{position:sticky;top:0;z-index:2;box-shadow:0 1px 0 var(--line)}
+  .quote thead th,.quote thead tr+tr th{font-size:12px;font-weight:700;background:#edf5f0;padding:9px 8px}
+  .quote thead tr+tr th{background:#f4f8f5}
+  .quote td{font-size:13px;line-height:1.45;padding:10px;white-space:pre-line}
+  .quote tbody tr:hover td,.quote tbody tr:focus-within td{background-color:#f0f8f3}
+  .quote td[data-kind=price]{color:#115a44;font-size:16px;white-space:nowrap;background:#f5faf6}
+  .quote .match td,.quote .match:hover td{background:#e7f6dc}
+  .quote td.coa-cell{vertical-align:middle}
+  .coa-cell .coa-add{font-size:12px;border:1px solid #c6ded1;background:#f4faf6;border-radius:7px;padding:4px 10px}
+  .coa-cell .coa-add:hover{background:#e3f2e9}
+  .coa-cell .coa-files{margin-top:6px}
+  .coa-cell .coa-files a{font-size:12px;font-weight:550;line-height:1.4;text-decoration:underline;text-decoration-color:#b6d1c5;text-underline-offset:3px}
+  .coa-cell .coa-files a:hover{color:#0b4236;text-decoration-color:currentColor}
+  .quote-source{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between;padding:11px 18px}
+  .quote-source details{margin-top:0}
+  .quote-source summary{margin-left:auto}
+  .quote-source details[open]{flex-basis:100%}
+  .quote-source details[open] summary{margin-left:0}
+  .quote-source dt{white-space:normal}
+  .quote.compact{min-width:0;table-layout:fixed}
+  .compact .separate{display:none}
+  .compact .combined{display:table-cell;text-align:left}
+  .compact thead th:first-child{width:4%}
+  .compact thead th.supplier-name{width:20%}
+  .compact thead th.contact-info{width:14%}
+  .compact thead th.coa-heading{width:16%}
+  .compact thead th.spec-heading{width:10%}
+  .compact thead th.long-moq{width:19%}
+  .compact thead th.trade-heading{width:9%}
+  .compact thead th.price-heading{width:10%;color:#114937;background:#e1f0e7}
+  .compact thead th.price-heading[colspan="2"]{width:20%}
+  .compact tbody .combined{white-space:normal}
+  .compact .supplier-name strong{font-size:14px;color:#183e35;font-weight:680}
+  .compact .combined span{display:block;color:#556c63;font-size:12px;margin-top:3px}
+  .compact .contact-info strong{font-size:13px;font-weight:650}
+  .compact .contact-info a{display:block;width:fit-content;margin-top:3px;font-variant-numeric:tabular-nums}
+  .compact .contact-info a:hover{text-decoration:underline}
+  .compact td[data-col="4"]{font-weight:600}
+  .compact td.long-moq{text-align:left;font-weight:400}
+  .compact td[data-kind=remarks]{max-width:none}
+  .compact tr:not(.quote-note) td[data-col="1"]{font-size:12px;color:var(--muted)}
+  .quote:not(.compact){min-width:1240px}
+  .quote:not(.compact) td[data-col="4"]{min-width:100px}
+  .quote:not(.compact) td[data-kind="trade"]{min-width:99px}
+  .quote:not(.compact) td[data-kind="person"]{min-width:98px}
+  .quote:not(.compact) td[data-col="2"],.quote:not(.compact) td[data-col="3"]{min-width:154px}
+  .quote:not(.compact) td[data-kind=contact]{min-width:115px}
+}
+@media screen and (min-width:901px) and (max-width:1180px){
+  .browser{grid-template-columns:186px minmax(0,1fr);gap:12px}
+  .category{font-size:13px}
+  .hero{padding:17px 20px}
+  .catalogue th,.catalogue td{padding-inline:6px}
+  .catalogue th{white-space:normal}
+  .catalogue th:first-child,.catalogue td:first-child{padding-left:7px}
+  .catalogue th:last-child,.catalogue td:last-child{padding-right:9px;width:47px}
+  .catalogue .file-total{white-space:normal}
+  .quote.compact td,.quote.compact thead th{padding:8px 6px;font-size:12px}
+  .quote.compact td[data-kind=price]{font-size:14px}
+  .compact .supplier-name strong{font-size:13px}
+  .compact thead th:first-child{width:4.6%}
+  .compact thead th.contact-info{width:13%}
+  .compact thead th.trade-heading{width:10%}
+  .compact thead th.supplier-name{width:18%}
+  .compact thead th.price-heading[colspan="2"]{width:21%}
+}
+@media screen and (min-width:901px){
+  .catalogue .row-link{font-size:0}
+  .catalogue .row-link::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:translateX(-2px) rotate(45deg)}
+  .catalogue thead th{white-space:normal;overflow-wrap:normal}
+  .compact .supplier-name strong{text-wrap:pretty}
+  .compact .coa-files a{text-wrap:balance}
+}
 @media print{
   .actions,.sidebar,.search,.pager,.row-link,.foot,.crumbs{display:none}
   .wrap{width:100%}
@@ -333,6 +467,7 @@ table{border-collapse:separate;border-spacing:0;width:100%}
             <th scope="col" data-t="material"></th>
             <th scope="col" data-t="quotePlural"></th>
             <th scope="col" data-t="unit"></th>
+            <th scope="col" data-t="fileTotal" class="file-total"></th>
             <th scope="col"><span class="sr-only" data-t="open"></span></th>
           </tr></thead>
           <tbody id="material-rows"></tbody>
@@ -362,6 +497,7 @@ const $ = (id) => document.getElementById(id);
 
 const copy = {
   zh: {
+    collapse:"收起备注", compare:"对比视图", fullTable:"完整表格", supplierNames:"供应商", fileTotal:"COA 文件", uploadInfo:"COA 上传说明",
     cards:"卡片", table:"表格", contact:"联系方式", help:"如何添加 COA？上传的文件将公开显示", remarks:"查看完整备注",
     quoteCount:n => " 条报价", title:"原料报价目录", download:"下载 Excel", language:"切换语言", version:"底稿日期",
     categories:"按大类浏览", categoryPlural:"原料大类", all:"全部原料", materialPlural:"原料",
@@ -377,6 +513,7 @@ const copy = {
     coaHelp:"请在 GitHub 提交 PDF、Word（.doc 或 .docx）或图片，并在文件名中注明批号。文件公开显示，部署后刷新本页查看。",
   },
   en: {
+    collapse:"Collapse", compare:"Compare", fullTable:"Full table", supplierNames:"Supplier", fileTotal:"COA files", uploadInfo:"COA upload guide",
     cards:"Cards", table:"Table", contact:"Contact", help:"How to add a COA · Files are public", remarks:"Full remarks",
     quoteCount:n => n === 1 ? " quote" : " quotes", title:"Raw Material Quotations", download:"Download Excel", language:"Interface language", version:"Workbook date",
     categories:"Browse by category", categoryPlural:"Categories", all:"All materials", materialPlural:"Materials",
@@ -456,7 +593,7 @@ function fragment(route) {
 
 let directoryPosition;
 function restoreDirectory() {
-  if (!directoryPosition || !narrowScreen.matches) return;
+  if (!directoryPosition) return;
   const {cat,query,page,top} = directoryPosition;
   if (state.cat === cat && state.query === query && state.page === page) window.scrollTo(0,top);
 }
@@ -563,10 +700,13 @@ function renderDirectory() {
     actionCell.append(arrow);
     const count = el("td", material.count, "num");
     count.append(el("span",t.quoteCount(material.count),"quote-count"));
-    row.append(el("td", material.id, "id"), nameCell, count, unitCell, actionCell);
+    const fileTotal = el("td","—","file-total");
+    fileTotal.dataset.material = material.id;
+    row.append(el("td", material.id, "id"), nameCell, count, unitCell, fileTotal, actionCell);
     list.append(row);
   }
   $("material-rows").replaceChildren(list);
+  updateFileTotals();
 }
 
 function headerText(raw) {
@@ -825,10 +965,137 @@ function layoutOffers(printing = false) {
     to.append(...from.querySelectorAll(".coa-add,.coa-files"));
   }
 }
-if (narrowScreen.addEventListener) narrowScreen.addEventListener("change", () => layoutOffers());
-else narrowScreen.addListener(() => layoutOffers());
+function resizeCatalogue() {
+  layoutOffers();
+  updateFileTotals();
+}
+if (narrowScreen.addEventListener) narrowScreen.addEventListener("change", resizeCatalogue);
+else narrowScreen.addListener(resizeCatalogue);
 window.addEventListener("beforeprint", () => layoutOffers(true));
 window.addEventListener("afterprint", () => layoutOffers());
+
+// Reuse the original cells for prices, notes and COAs in both table layouts.
+let fullColumns = false;
+function prepareComparison(table, material) {
+  const headers = material.head[0];
+  const contact = headers.find(([col, name]) => name === "Contact Person")?.[0];
+  const longMoq = headers.some(([col, name]) => col === 4 && name === "MOQ")
+    && material.rows.some(r => r.cells.some(([col,value]) => col === 4 && value.length > 40));
+  const first = table.tHead.rows[0];
+  const labels = new Map(headers.map(([col, name],i) => [col, first.cells[i]]));
+  const pairs = [
+    {col:2, width:2, title:t.supplierNames, css:"supplier-name"},
+    {col:contact, width:3, title:t.contact, css:"contact-info"},
+  ];
+  first.lastElementChild.classList.add("coa-heading");
+  for (const [col, raw] of headers) {
+    const label = labels.get(col);
+    if (col === 4) label.classList.add(longMoq ? "long-moq" : "spec-heading");
+    if (/^Unit Price/i.test(raw)) label.classList.add("price-heading");
+    if (raw === "Incoterms") {
+      label.classList.add("trade-heading");
+      for (const cell of table.querySelectorAll('td[data-col="' + col + '"]')) cell.dataset.kind = "trade";
+    }
+  }
+  if (longMoq) for (const cell of table.querySelectorAll('td[data-col="4"]')) cell.classList.add("long-moq");
+  for (const {col,width,title,css} of pairs) {
+    if (!col) continue;
+    const keys = Array.from({length:width}, (_,i) => col+i);
+    const rows = [...table.tBodies[0].rows].filter(r=>!r.classList.contains("quote-note"))
+      .map(r=>keys.map(key=>r.querySelector('td[data-col="' + key + '"]')));
+    // Preserve the original columns if a future sheet has mismatched merged cells.
+    if (!keys.every(key=>labels.has(key)) || rows.some(cells=>cells.some(c=>c?.rowSpan !== cells[0]?.rowSpan))) continue;
+    const label = el("th",title,"combined " + css);
+    label.scope = "col";
+    label.rowSpan = labels.get(col).rowSpan;
+    labels.get(col).before(label);
+    for (const key of keys) labels.get(key).classList.add("separate");
+    for (const cells of rows) {
+      if (!cells[0]) continue;
+      const combined = el("td",undefined,"combined " + css);
+      combined.rowSpan = cells[0].rowSpan;
+      cells[0].before(combined);
+      for (const cell of cells) cell.classList.add("separate");
+      const values = cells.map(cell=>cell.textContent.trim());
+      if (css === "supplier-name" && state.locale === "en") values.reverse();
+      if (css === "contact-info") cells[0].dataset.kind = "person";
+      const [primary,secondary,phone] = values;
+      combined.append(el("strong", primary || secondary));
+      if (primary && secondary) combined.append(el("span",secondary));
+      if (phone) {
+        const number = phone.replace(/[\s()-]/g,"");
+        if (/^\+?\d{6,15}$/.test(number)) {
+          const link = el("a",phone);
+          link.href = "tel:" + number;
+          combined.append(link);
+        } else combined.append(el("span",phone));
+      }
+    }
+  }
+  // Notes span every visible column, including each port under the unit price.
+  const span = [...first.cells].reduce((n,c)=>n + (c.classList.contains("separate") ? 0 : c.colSpan),0);
+  for (const original of table.querySelectorAll(".quote-note td")) {
+    const note = el("td",original.textContent,"combined");
+    note.colSpan = span;
+    original.classList.add("separate");
+    original.before(note);
+  }
+  for (const cell of table.querySelectorAll('td[data-kind="remarks"]')) {
+    if (cell.textContent.trim().length <= 160) continue;
+    const note = el("span",cell.textContent,"note-copy");
+    const toggle = el("button",t.remarks,"note-toggle");
+    toggle.type = "button";
+    toggle.setAttribute("aria-expanded","false");
+    toggle.addEventListener("click",()=>{
+      const expanded = note.classList.toggle("expanded");
+      toggle.textContent = expanded ? t.collapse : t.remarks;
+      toggle.setAttribute("aria-expanded",expanded);
+    });
+    cell.replaceChildren(note,toggle);
+  }
+  const controls = el("div",undefined,"desktop-controls");
+  controls.setAttribute("role","group");
+  controls.setAttribute("aria-label",t.details);
+  function updateColumns() {
+    table.classList.toggle("compact", !fullColumns);
+    for (const button of controls.children) {
+      button.setAttribute("aria-pressed", (button.dataset.columns === "all") === fullColumns);
+    }
+  }
+  for (const [name,caption] of [["compare",t.compare],["all",t.fullTable]]) {
+    const button = el("button",caption);
+    button.type = "button";
+    button.dataset.columns = name;
+    button.addEventListener("click",()=>{
+      fullColumns = name === "all";
+      updateColumns();
+    });
+    controls.append(button);
+  }
+  updateColumns();
+  return controls;
+}
+
+function updateFileTotals() {
+  if (narrowScreen.matches || state.id || location.protocol === "file:") return;
+  loadCoaFiles().then(byId=>{
+    for (const cell of $("material-rows").querySelectorAll(".file-total")) {
+      if (!byId) {
+        cell.title = t.coaUnavailable;
+        continue;
+      }
+      const material = materialById.get(cell.dataset.material);
+      const directories = new Set();
+      for (const {coaId} of material.rows) {
+        if (coaId) for (const id of material.coaPaths?.[coaId] || [coaId]) directories.add(id);
+      }
+      let count = 0;
+      for (const id of directories) count += byId.get(id)?.length || 0;
+      cell.dataset.count = count;
+      cell.textContent = String(count);
+    }
+  });
+}
 
 function renderDetail(material) {
   const [name, alternate] = names(material);
@@ -868,7 +1135,16 @@ function renderDetail(material) {
   const {table, matched} = quoteTable(material);
   if (matched) heading.append(el("p", t.suppliersHighlight));
   const helpText = (material.separateCoas ? "" : t.coaShared) + t.coaHelp;
-  heading.append(el("p",helpText,"coa-help desktop-help"));
+  const info = el("button",t.uploadInfo,"desktop-tip");
+  info.type = "button";
+  info.setAttribute("aria-expanded","false");
+  info.setAttribute("aria-controls","upload-help");
+  info.addEventListener("click",()=>{
+    info.setAttribute("aria-expanded",info.getAttribute("aria-expanded") !== "true");
+  });
+  const guide = el("p",helpText,"coa-help desktop-help");
+  guide.id = "upload-help";
+  heading.append(prepareComparison(table,material),info,guide);
   const help = el("details",undefined,"mobile-help");
   help.append(el("summary",t.help),el("p",helpText));
   const coaStatus = el("p", undefined, "coa-help");
@@ -948,7 +1224,8 @@ $("home-link").addEventListener("click", event => {
   setRoute({cat:"", page:0, id:"", query:""}, {scroll:true});
 });
 function showResults() {
-  if (narrowScreen.matches) document.querySelector(".list-header").parentElement.scrollIntoView({block:"start"});
+  const list = document.querySelector(".list-header").parentElement;
+  if (narrowScreen.matches || list.getBoundingClientRect().top < 0) list.scrollIntoView({block:"start"});
 }
 $("category-select").addEventListener("change",event => {
   setRoute({cat:event.target.value,page:0});
